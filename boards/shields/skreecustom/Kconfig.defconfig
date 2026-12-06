@@ -30,18 +30,6 @@ config ZMK_IDLE_SLEEP_TIMEOUT
 config SPI
     default y
 
-config PMW3610
-    default y
-
-config PMW3610_SWAP_XY
-    default y
-
-config PMW3610_REPORT_INTERVAL_MIN
-    default 8
-
-config ZMK_RGB_UNDERGLOW_EXT_POWER
-    default n
-
 config ZMK_KSCAN_MATRIX_WAIT_BEFORE_INPUTS
     default 1
 
@@ -54,9 +42,23 @@ config ZMK_KSCAN_DEBOUNCE_PRESS_MS
 config ZMK_KSCAN_DEBOUNCE_RELEASE_MS
     default 8
 
+# The keyboard has no LEDs.
 config ZMK_RGB_UNDERGLOW
+    default n
+
+endif
+
+# Only the right half has a trackball (PMW3610).
+if SHIELD_SKREECUSTOM_RIGHT
+
+config PMW3610
     default y
-    imply WS2812_STRIP
+
+config PMW3610_SWAP_XY
+    default y
+
+config PMW3610_REPORT_INTERVAL_MIN
+    default 8
 
 endif
 

@@ -96,6 +96,22 @@
                             &kp LCTRL  &trans     &trans      &trans  &trans             &trans
             >;
         };
+
+        // Mouse layer. The right trackball turns it on for 500 ms after it
+        // moves (zip_temp_layer in the dongle overlay). Copied from layer 3
+        // of commit dfe4a01 (2026-02-02): left and right click on the left
+        // thumbs, all other keys pass through.
+        layer_5 {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans    &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans    &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans    &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans    &trans      &trans  &trans  &trans  &trans  &trans  &trans
+
+                        &trans  &trans    &trans      &trans  &trans  &trans
+                        &trans  &mkp MB1  &mkp MB2    &trans  &trans  &trans
+            >;
+        };
     };
 };
 
