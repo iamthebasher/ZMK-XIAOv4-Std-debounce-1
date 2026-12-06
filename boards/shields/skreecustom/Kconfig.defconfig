@@ -112,12 +112,14 @@ endif
 
 if SHIELD_SKREECUSTOM_WIRED_LEFT || SHIELD_SKREECUSTOM_WIRED_RIGHT
 
-# Matrix scan timing and debounce: the same as the wireless halves.
+# Matrix scan timing: wait 5 us after each column change before the rows
+# are read. Phantom key presses happened with 1 and 2 us: a long hand-wired
+# row can stay charged from the previous column. Debounce stays at 8 ms.
 config ZMK_KSCAN_MATRIX_WAIT_BEFORE_INPUTS
-    default 1
+    default 5
 
 config ZMK_KSCAN_MATRIX_WAIT_BETWEEN_OUTPUTS
-    default 2
+    default 5
 
 config ZMK_KSCAN_DEBOUNCE_PRESS_MS
     default 8

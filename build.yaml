@@ -25,3 +25,14 @@ include:
     shield: skreecustom_wired_right
   - board: seeeduino_xiao_ble
     shield: settings_reset
+
+  # Test builds with USB logging: each key press and release shows on a
+  # serial port (/dev/ttyACM*). Used to find phantom key presses.
+  - board: seeeduino_xiao_ble
+    shield: skreecustom_wired_left
+    snippet: zmk-usb-logging
+    artifact-name: skreecustom_wired_left_logging
+  - board: seeeduino_xiao_ble
+    shield: skreecustom_wired_right
+    snippet: zmk-usb-logging
+    artifact-name: skreecustom_wired_right_logging
