@@ -26,3 +26,9 @@ include:
     shield: skreecustom_right
   - board: seeeduino_xiao_ble
     shield: settings_reset
+  # Test build: the dongle with USB logging. It shows each key press and
+  # release that reaches the dongle on a serial port (/dev/ttyACM0).
+  - board: seeeduino_xiao_ble
+    shield: skreecustom_dongle
+    cmake-args: -DCONFIG_ZMK_USB_LOGGING=y -DCONFIG_ZMK_LOG_LEVEL_DBG=y
+    artifact-name: skreecustom_dongle_logging
