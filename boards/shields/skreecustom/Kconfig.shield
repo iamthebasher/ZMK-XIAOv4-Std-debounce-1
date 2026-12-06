@@ -9,3 +9,9 @@ config SHIELD_SKREECUSTOM_RIGHT
 # No whitespace after the comma or in your part name!
 config SHIELD_SKREECUSTOM_DONGLE
     def_bool $(shields_list_contains,skreecustom_dongle)
+# Wired builds: each half is its own USB keyboard. No split, no dongle.
+config SHIELD_SKREECUSTOM_WIRED_LEFT
+    def_bool $(shields_list_contains,skreecustom_wired_left)
+
+config SHIELD_SKREECUSTOM_WIRED_RIGHT
+    def_bool $(shields_list_contains,skreecustom_wired_right)

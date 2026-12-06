@@ -18,17 +18,10 @@
 #   
 ---
 include:
+  # Wired: each half is its own USB keyboard. No dongle.
   - board: seeeduino_xiao_ble
-    shield: skreecustom_dongle
+    shield: skreecustom_wired_left
   - board: seeeduino_xiao_ble
-    shield: skreecustom_left
-  - board: seeeduino_xiao_ble
-    shield: skreecustom_right
+    shield: skreecustom_wired_right
   - board: seeeduino_xiao_ble
     shield: settings_reset
-  # Test build: the dongle with USB logging. It shows each key press and
-  # release that reaches the dongle on a serial port (/dev/ttyACM0).
-  - board: seeeduino_xiao_ble
-    shield: skreecustom_dongle
-    snippet: zmk-usb-logging
-    artifact-name: skreecustom_dongle_logging

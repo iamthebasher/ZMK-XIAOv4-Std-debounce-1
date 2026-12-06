@@ -75,3 +75,58 @@ config ZMK_POINTING_SMOOTH_SCROLLING
     default n
 
 endif
+
+# Wired builds: each half is its own USB keyboard.
+if SHIELD_SKREECUSTOM_WIRED_LEFT
+
+config ZMK_KEYBOARD_NAME
+    default "Skree Left"
+
+endif
+
+if SHIELD_SKREECUSTOM_WIRED_RIGHT
+
+config ZMK_KEYBOARD_NAME
+    default "Skree Right"
+
+# Only the right half has the trackball (PMW3610).
+config SPI
+    default y
+
+config PMW3610
+    default y
+
+config PMW3610_SWAP_XY
+    default y
+
+config PMW3610_REPORT_INTERVAL_MIN
+    default 8
+
+config ZMK_POINTING
+    default y
+
+config ZMK_POINTING_SMOOTH_SCROLLING
+    default n
+
+endif
+
+if SHIELD_SKREECUSTOM_WIRED_LEFT || SHIELD_SKREECUSTOM_WIRED_RIGHT
+
+# Matrix scan timing and debounce: the same as the wireless halves.
+config ZMK_KSCAN_MATRIX_WAIT_BEFORE_INPUTS
+    default 1
+
+config ZMK_KSCAN_MATRIX_WAIT_BETWEEN_OUTPUTS
+    default 2
+
+config ZMK_KSCAN_DEBOUNCE_PRESS_MS
+    default 8
+
+config ZMK_KSCAN_DEBOUNCE_RELEASE_MS
+    default 8
+
+# The keyboard has no LEDs.
+config ZMK_RGB_UNDERGLOW
+    default n
+
+endif
